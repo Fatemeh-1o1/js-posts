@@ -1,35 +1,14 @@
+import { useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { UserContext } from "../App"; // 👈 از App میاریم
 import "./Navbar.css";
 
 export default function Navbar() {
   const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-
-  useEffect(() => {
-    const storedUser = sessionStorage.getItem("user");
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-  }, []);
-
-  useEffect(() => {
-    const handleStorageChange = () => {
-      const storedUser = sessionStorage.getItem("user");
-      if (storedUser) {
-        setUser(JSON.parse(storedUser));
-      } else {
-        setUser(null);
-      }
-    };
-
-    window.addEventListener('storage', handleStorageChange);
-    return () => window.removeEventListener('storage', handleStorageChange);
-  }, []);
+  const { user, logout } = useContext(UserContext);
 
   const handleLogout = () => {
-    sessionStorage.removeItem("user");
-    setUser(null);
+    logout();
     navigate("/");
   };
 
