@@ -1,0 +1,191 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+}
+
+
+.auth-container {
+  position: fixed;    /* covers entire viewport */
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 0;         /* below navbar and form */
+}
+/* Overlay for readability */
+.auth-container::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  /* background: rgba(0, 0, 0, 0.6); adjust darkness */
+  z-index: 0;
+}
+/* Card */
+.auth-card {
+  background: #111;
+  padding: 40px 50px;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  width: 400px;
+  text-align: center;
+  color: #fff;
+  position: relative;
+  z-index: 1;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .auth-card {
+    width: 90%;
+    max-width: 400px;
+    padding: 30px 40px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card {
+    width: 95%;
+    padding: 25px 30px;
+    margin: 20px;
+  }
+}
+/* Headings */
+.auth-card h2 {
+  margin-bottom: 25px;
+  font-size: 24px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+/* Mobile heading */
+@media (max-width: 768px) {
+  .auth-card h2 {
+    font-size: 22px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card h2 {
+    font-size: 20px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Inputs */
+.auth-card input {
+  width: 100%;
+  padding: 12px 15px;
+  margin: 10px 0;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: #222;
+  color: #fff;
+  transition: all 0.3s ease;
+}
+
+/* Mobile inputs */
+@media (max-width: 768px) {
+  .auth-card input {
+    padding: 14px 15px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-card input {
+    padding: 12px 15px;
+    font-size: 16px;
+    margin: 8px 0;
+  }
+}
+
+.auth-card input:focus {
+  background: #333;
+  box-shadow: 0 0 5px #fff;
+}
+
+/* Buttons */
+.login-btn, .register-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: background 0.3s ease;
+}
+
+/* Mobile buttons */
+@media (max-width: 768px) {
+  .login-btn, .register-btn {
+    padding: 14px;
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-btn, .register-btn {
+    padding: 12px;
+    font-size: 15px;
+    margin-top: 12px;
+  }
+}
+
+.login-btn {
+  background: #444;
+  color: #fff;
+}
+
+.login-btn:hover {
+  background: #555;
+}
+
+.register-btn {
+  background: #0a84ff;
+  color: #fff;
+}
+
+.register-btn:hover {
+  background: #006ce0;
+}
+
+/* Success message */
+.success-message {
+  background: #0f0f0f;
+  color: #0f0;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+/* Switch mode */
+.switch-mode {
+  margin-top: 20px;
+  font-size: 14px;
+}
+
+.switch-mode span {
+  color: #0a84ff;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.switch-mode span:hover {
+  color: #006ce0;
+}
+

@@ -1,0 +1,55 @@
+{
+  "users": [
+    {
+      "id": "7b1b",
+      "username": "فاطمه",
+      "email": "test@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "2dbf",
+      "username": "اکبر",
+      "email": "test@gmail.com",
+      "password": "147852"
+    },
+    {
+      "id": "8753",
+      "username": "شهرام",
+      "email": "test@gmail.com",
+      "password": "123456"
+    },
+    {
+      "id": "ee6f",
+      "username": "محسن عزیزی",
+      "email": "test@gmail.com",
+      "password": "123456"
+    }
+  ],
+  "posts": [
+    {
+      "id": "175b",
+      "userId": "7b1b",
+      "title": "post"
+    },
+    {
+      "id": "ddb7",
+      "userId": "2dbf",
+      "title": "555555"
+    },
+    {
+      "id": "c557",
+      "userId": "7b1b",
+      "title": "141414"
+    },
+    {
+      "id": "5f17",
+      "userId": "8753",
+      "title": "000000"
+    },
+    {
+      "id": "12b4",
+      "userId": "ee6f",
+      "title": "36363636"
+    }
+  ]
+}

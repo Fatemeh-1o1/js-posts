@@ -1,0 +1,128 @@
+.user-posts-container {
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .user-posts-container {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-posts-container {
+    padding: 12px;
+  }
+}
+
+.user-posts-container h2 {
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+  margin-bottom: 30px;
+  font-size: 2rem;
+}
+
+/* Mobile title */
+@media (max-width: 768px) {
+  .user-posts-container h2 {
+    font-size: 1.75rem;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .user-posts-container h2 {
+    font-size: 1.5rem;
+    margin-bottom: 20px;
+  }
+}
+
+.new-post {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  padding: 20px;
+  background: rgba(249, 249, 249, 0.9);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+}
+
+/* Mobile new post form */
+@media (max-width: 768px) {
+  .new-post {
+    flex-direction: column;
+    gap: 15px;
+    padding: 16px;
+    margin-bottom: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .new-post {
+    padding: 12px;
+    margin-bottom: 20px;
+    gap: 12px;
+  }
+}
+
+.new-post input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  direction: rtl;
+  text-align: right;
+  font-size: 16px;
+}
+
+/* Mobile input */
+@media (max-width: 768px) {
+  .new-post input {
+    padding: 12px;
+    font-size: 16px; /* Prevents zoom on iOS */
+  }
+}
+
+@media (max-width: 480px) {
+  .new-post input {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+.new-post button {
+  padding: 10px 20px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+
+.new-post button:hover {
+  background: #059669;
+  transform: translateY(-1px);
+}
+
+/* Mobile button */
+@media (max-width: 768px) {
+  .new-post button {
+    padding: 12px 20px;
+    font-size: 16px;
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .new-post button {
+    padding: 10px 16px;
+    font-size: 14px;
+  }
+}
+
