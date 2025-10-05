@@ -2,8 +2,9 @@ import { createContext, useState, useEffect } from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import About from "./pages/About";
 import Auth from "./pages/Auth";
+import Contact from "./pages/Contact";
+
 import UserPosts from "./pages/UserPosts";
-import PostDetail from "./components/PostDetail";
 import Navbar from "./components/Navbar";
 import "./App.css";
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -51,8 +52,8 @@ export default function App(){
             <Routes>
               <Route path="/" element={<Auth />} />
               <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
               <Route path="/user/:userId" element={<UserPosts />} />
-              <Route path="/posts/:id" element={<PostDetail />} />
             </Routes>
           </main>
         </div>

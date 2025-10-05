@@ -1,5 +1,4 @@
-// import { Link } from "react-router-dom";
-import { FaEdit, FaTrash } from "react-icons/fa";
+import { FaEdit, FaTrash, FaHeart } from "react-icons/fa";
 import { useState, useEffect, useRef } from "react";
 import VanillaTilt from "vanilla-tilt";
 import "./PostList.css";
@@ -7,6 +6,7 @@ import "./PostList.css";
 export default function PostList({ posts, onDelete, onEdit }) {
   const [editingPostId, setEditingPostId] = useState(null);
   const [editedTitle, setEditedTitle] = useState("");
+  const [likedPosts, setLikedPosts] = useState({}); // ذخیره وضعیت لایک
   const tiltRefs = useRef([]);
 
   useEffect(() => {
@@ -14,7 +14,7 @@ export default function PostList({ posts, onDelete, onEdit }) {
       if (el) {
         VanillaTilt.init(el, {
           max: 25,
-          speed: 400,
+          speed: 500,
           easing: "cubic-bezier(.03,.98,.52,.99)",
           perspective: 500,
           transition: true,
@@ -32,6 +32,13 @@ export default function PostList({ posts, onDelete, onEdit }) {
     if (onEdit) onEdit(editingPostId, editedTitle);
     setEditingPostId(null);
     setEditedTitle("");
+  };
+
+  const toggleLike = (postId) => {
+    setLikedPosts((prev) => ({
+      ...prev,
+      [postId]: !prev[postId], // حالت لایک برعکس میشه
+    }));
   };
 
   return (
@@ -68,6 +75,14 @@ export default function PostList({ posts, onDelete, onEdit }) {
                     className="deleteIcon"
                     onClick={() => onDelete(post.id)}
                     title="حذف پست"
+                  />
+                </li>
+                <li>
+                  <FaHeart
+                    className="likeIcon"
+                    onClick={() => toggleLike(post.id)}
+                    style={{ color: likedPosts[post.id] ? "crimson" : "gray" }}
+                    title="لایک"
                   />
                 </li>
               </ul>

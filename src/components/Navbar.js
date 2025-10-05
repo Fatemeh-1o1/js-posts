@@ -1,6 +1,7 @@
-import { useContext } from "react";
+import { useContext, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { UserContext } from "../App"; // 👈 از App میاریم
+import { UserContext } from "../App";
+import { FaBell } from "react-icons/fa";
 import "./Navbar.css";
 
 export default function Navbar() {
@@ -15,10 +16,21 @@ export default function Navbar() {
   return (
     <nav>
       <div className="nav-left">
-        <Link to="#">مدیریت پست ها</Link>
-        <Link to="/about">درباره ما</Link>
+        <p className="nav-title">مدیریت پست ها</p>
+        <Link to="/about" style={{fontSize:"15px"}}>درباره ما</Link>
+        <Link to="/contact" style={{fontSize:"15px"}}>ارتباط با ما</Link>
+
       </div>
+
       <div className="nav-right">
+      
+        <div
+          className="notification-wrapper"
+        >
+          <FaBell className="bell-icon" />
+        </div>
+      
+
         {user ? (
           <>
             <span style={{ color: "#ffffffff" }}>

@@ -1,11 +1,12 @@
 import { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { UserContext } from "../App"; // 👈 از App
+import { UserContext } from "../App";
 import "./Auth.css";
 import bgImage from "../img/pic1.jpg";
+import axios from "axios";
 
 export default function Auth() {
-  const [mode, setMode] = useState("login"); // 👈 حالت: login یا register
+  const [mode, setMode] = useState("login")
   const [username, setUsername] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,16 +37,22 @@ export default function Auth() {
     e.preventDefault();
     if (!validateInputs()) return;
 
-    const res = await fetch(`http://localhost:5000/users?username=${username}&password=${password}`);
-    const data = await res.json();
+    try{
+      const res=await axios.get(`http://localhost:5000/users`,{
+      params:{username,password}
 
-    if (data.length > 0) {
-      login(data[0]);                //write with axious <<<<<<<<
-      navigate(`/user/${data[0].id}`);
-    } else {
-      alert("نام کاربری یا رمز عبور اشتباه است");
+    });
+    const data=res.data;
+    if (data.length>0){
+      login(data[0])
+      navigate(`/user/${data[0].id}`)
+    }else{
+      alert("نام کاربری یا رمز عبور اشتباه است")
     }
-  };
+  }catch (err){
+    console.error("خطا در ورود",err)
+    alert("خطا در ارتباط با سرور")
+  }}
 
   const handleRegister = async (e) => {
     e.preventDefault();

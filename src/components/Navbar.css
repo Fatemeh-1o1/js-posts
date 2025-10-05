@@ -138,3 +138,38 @@ button:hover {
     font-size: 12px;
   }
 }
+.notification-wrapper {
+  position: relative;
+  display: inline-block;
+  margin-right: 15px;
+  cursor: pointer;
+}
+
+.bell-icon {
+  font-size: 24px;
+  color: #FFD700;
+  transition: transform 0.3s ease;
+}
+
+
+.notification-wrapper:hover .bell-icon {
+  animation: shake 0.5s infinite;
+}
+
+@keyframes shake {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-15deg); }
+  50% { transform: rotate(15deg); }
+  75% { transform: rotate(-15deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.nav-title {
+  font-weight: bold; /* بولد */
+  letter-spacing: -1px; /* فاصله کمتر بین حروف */
+  font-size: 25px; /* سایز فونت */
+  background: linear-gradient(90deg, #0175a6e0, rgb(255, 255, 255)); /* گرادیانت */
+  -webkit-background-clip: text; /* برای اعمال گرادیانت روی متن */
+  -webkit-text-fill-color: transparent; /* متن شفاف برای نمایش گرادیانت */
+  display: inline-block; /* ضروری برای درست نمایش دادن گرادیانت */
+}

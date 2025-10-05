@@ -2,49 +2,45 @@ import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import PostList from "../components/PostList";
 import "./UserPosts.css";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import axios from "axios";
 
 export default function UserPosts() {
   const { userId } = useParams();
-  const [posts, setPosts] = useState([]);
   const [newPost, setNewPost] = useState("");
+  const queryClient = useQueryClient();
 
-  useEffect(() => {
-    fetch(`http://localhost:5000/posts`)
-      .then((res) => res.json())
-      .then((data) => {
-        const userPosts = data.filter(post => post.userId === userId);
-        setPosts(userPosts);
-      });
-  }, [userId]);
 
+  const{data:posts=[]}=useQuery({
+    queryKey:["posts",userId],
+    queryFn:async ()=>{
+      const res = await axios.get("http://localhost:5000/posts");
+      return res.data.filter(post => post.userId === userId);
+    }
+  })
   const handleDelete = async (id) => {
-    await fetch(`http://localhost:5000/posts/${id}`, { method: "DELETE" });
-    setPosts(posts.filter((post) => post.id !== id));
+    await axios.delete(`http://localhost:5000/posts/${id}`);
+    queryClient.invalidateQueries({ queryKey: ["posts", userId] })
   };
+  
 
   const handleEditPost = async (id, newTitle) => {
-    await fetch(`http://localhost:5000/posts/${id}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ title: newTitle }),
-    });
+    await axios.patch(`http://localhost:5000/posts/${id}`,
+      {title: newTitle},
+    );
 
-    setPosts(posts.map(post => post.id === id ? { ...post, title: newTitle } : post));
+    queryClient.invalidateQueries({queryKey:["posts",userId]})
   };
 
   const handleAddPost = async () => {
     if (!newPost) return;
 
-    const post = { userId: userId, title: newPost };
-    const res = await fetch("http://localhost:5000/posts", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(post),
+    const post = { userId, title: newPost };
+    await axios.post("http://localhost:5000/posts",post, {
     });
-
-    const data = await res.json();
-    setPosts((prev) => [...prev, data]);
     setNewPost("");
+    queryClient.invalidateQueries({queryKey:["posts",userId]})
+
   };
 
   return (
