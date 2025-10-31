@@ -83,14 +83,10 @@
 }
 
 .likeIcon {
-  color: gray; /* پیش‌فرض */
+  color: gray; 
 }
 
-.likeIcon.liked {
-  color: red; /* وقتی لایک شده */
-}
 
-/* input و button برای ویرایش */
 .description input {
   padding: 0.5rem;
   border-radius: 6px;

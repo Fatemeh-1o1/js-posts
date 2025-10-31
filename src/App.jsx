@@ -13,13 +13,13 @@ import bgImage from "./assets/pic2.jpg";
 
 export const UserContext = createContext();
 
-export default function App(){
-  const[user,setUser]=useState(null)
+export default function App() {
+  const [user, setUser] = useState(null)
 
 
-  useEffect(()=>{
-    const storedUser=sessionStorage.getItem("user");
-    if(storedUser)setUser(JSON.parse(storedUser)); //تبدیل رشته به ابجکت
+  useEffect(() => {
+    const storedUser = sessionStorage.getItem("user");
+    if (storedUser) setUser(JSON.parse(storedUser)); //تبدیل رشته به ابجکت
   },[])         //یک بار بعد اولین رندر 
 
   const login = (userData) => {
@@ -31,12 +31,13 @@ export default function App(){
     sessionStorage.removeItem("user");
     setUser(null);
   };
-//سوال :مفهوم ارسال props
+  //سوال :مفهوم ارسال props
   return (
     <Router>
-      <UserContext.Provider value={{ user, login, logout }}>       
-        
-        <div 
+      <UserContext.Provider value={{ user, login, logout }}>
+        <Navbar />
+
+        <div
           className="app"
           style={{
             backgroundImage: `url(${bgImage})`,
@@ -47,7 +48,6 @@ export default function App(){
             minHeight: "100vh"
           }}
         >
-          <Navbar />
           <main className="mainContent">
             <Routes>
               <Route path="/" element={<Auth />} />

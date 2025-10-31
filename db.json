@@ -41,6 +41,12 @@
       "username": "اکبر احمدی",
       "email": "test@gmail.com",
       "password": "123456"
+    },
+    {
+      "id": "65c2",
+      "username": "ehsan1234",
+      "email": "ehsan.ebnekhodadad@gmail.com",
+      "password": "1234"
     }
   ],
   "posts": [
@@ -68,6 +74,11 @@
       "id": "4534",
       "userId": "5abc",
       "title": "post!!"
+    },
+    {
+      "id": "396b",
+      "userId": "65c2",
+      "title": "پست دو"
     }
   ]
 }
